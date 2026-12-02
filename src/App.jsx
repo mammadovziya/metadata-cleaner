@@ -20,14 +20,6 @@ function Icon({ d, size = 20 }) {
   );
 }
 
-const ICONS = [
-  'M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-  'M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
-  'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
-  'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
-  'M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-  'M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zm9 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
-];
 const SPARK = 'M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z';
 const CODE = 'M8 7l-5 5 5 5M16 7l5 5-5 5';
 
@@ -141,9 +133,6 @@ export default function App() {
   useEffect(() => {
     document.title = `${t('title')} · ${SITE_NAME}`;
   }, [t]);
-  const steps = [1, 2, 3].map((n) => ({ title: t(`s${n}t`), text: t(`s${n}`) }));
-  const removed = [1, 2, 3, 4, 5, 6].map((n) => ({ title: t(`r${n}t`), text: t(`r${n}`) }));
-  const signals = [1, 2, 3, 4].map((n) => ({ title: t(`a${n}t`), text: t(`a${n}`) }));
 
   return (
     <div className="site">
@@ -187,52 +176,6 @@ export default function App() {
           <div className="tool-card">
             <ToolTabs />
           </div>
-        </section>
-
-        <section className="container section" aria-labelledby="how">
-          <h2 id="how">{t('howTitle')}</h2>
-          <ol className="steps">
-            {steps.map((s, i) => (
-              <li key={i}>
-                <span className="step-num" aria-hidden="true">{i + 1}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="container section" aria-labelledby="removed">
-          <h2 id="removed">{t('removedTitle')}</h2>
-          <ul className="grid">
-            {removed.map((r, i) => (
-              <li className="feature" key={i}>
-                <span className="feature-icon"><Icon d={ICONS[i]} /></span>
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="container section" aria-labelledby="ai">
-          <h2 id="ai">{t('aiTitle')}</h2>
-          <p className="section-sub">{t('aiSub')}</p>
-          <ul className="grid grid-2">
-            {signals.map((s, i) => (
-              <li className="feature" key={i}>
-                <span className="feature-icon feature-icon-ai"><Icon d={SPARK} /></span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ul>
-          <ul className="legend">
-            <li><i className="lg lg-ai" aria-hidden="true" />{t('legAi')}</li>
-            <li><i className="lg lg-likely" aria-hidden="true" />{t('legLikely')}</li>
-            <li><i className="lg lg-camera" aria-hidden="true" />{t('legCamera')}</li>
-            <li><i className="lg lg-unknown" aria-hidden="true" />{t('legNone')}</li>
-          </ul>
         </section>
       </main>
 
