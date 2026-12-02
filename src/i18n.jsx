@@ -32,8 +32,15 @@ const load = (code) => (code === 'en' ? Promise.resolve(en) : import(`./locales/
 const STORAGE_KEY = 'lang';
 const supported = new Set(LANGS.map((l) => l.code));
 
-/** Saved choice first, then the browser's preferred languages, then English. */
+const urlLang = () => {
+  const q = new URLSearchParams(window.location.search).get('lang');
+  return q && supported.has(q) ? q : null;
+};
+
+/** ?lang= in the URL first (shareable, crawlable), then the saved choice, then the browser's languages, then English. */
 export function detectLanguage() {
+  const fromUrl = urlLang();
+  if (fromUrl) return fromUrl;
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && supported.has(saved)) return saved;
@@ -43,6 +50,22 @@ export function detectLanguage() {
     if (supported.has(base)) return base;
   }
   return 'en';
+}
+
+const OG_LOCALE = {
+  en: 'en_US', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', pt: 'pt_BR', it: 'it_IT', ru: 'ru_RU', uk: 'uk_UA', pl: 'pl_PL', tr: 'tr_TR', az: 'az_AZ',
+  ar: 'ar_AR', fa: 'fa_IR', ur: 'ur_PK', hi: 'hi_IN', bn: 'bn_BD', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR', vi: 'vi_VN', id: 'id_ID',
+};
+
+/** Keep canonical / og:url / og:locale in step with the language shown (each language has its own ?lang= URL). */
+function updateSeo(lang) {
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) return; // embedded somewhere else: leave the host page alone
+  const url = new URL(canonical.href);
+  url.search = urlLang() && lang !== 'en' ? `?lang=${lang}` : '';
+  canonical.href = url.href;
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', url.href);
+  document.querySelector('meta[property="og:locale"]')?.setAttribute('content', OG_LOCALE[lang] || 'en_US');
 }
 
 const format = (s, vars) => (vars ? s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m)) : s);
@@ -66,11 +89,17 @@ export function I18nProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
+    updateSeo(lang);
   }, [lang, dir]);
 
   const setLang = useCallback((code) => {
     if (!supported.has(code)) return;
     try { localStorage.setItem(STORAGE_KEY, code); } catch { /* ignore */ }
+    // Reflect the choice in the URL so it can be shared and matches the hreflang links.
+    const url = new URL(window.location.href);
+    if (code === 'en') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', code);
+    history.replaceState(history.state, '', url);
     setLangState(code);
   }, []);
 

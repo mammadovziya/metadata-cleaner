@@ -3,19 +3,74 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Metadata Cleaner &amp; AI Checker · Ziya Mammadov</title>
-    <meta name="description" content="Remove hidden metadata from photos and documents (JPEG, PNG, WebP, HEIC, PDF, Word, Excel, PowerPoint, OpenDocument) and check images for AI-generation markers, right in your browser. Free, open source, nothing is uploaded." />
+    <title>Metadata Remover &amp; AI Image Checker – EXIF, GPS, PDF, Word</title>
+    <meta name="description" content="Free metadata remover: strip EXIF, GPS and camera data from photos and author info from PDF and Word files, plus an AI image checker. Nothing is uploaded." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Ziya Mammadov" />
+    <link rel="canonical" href="https://metadata.ziyamammadov.me/" />
+    <link rel="alternate" hreflang="en" href="https://metadata.ziyamammadov.me/" />
+    <link rel="alternate" hreflang="es" href="https://metadata.ziyamammadov.me/?lang=es" />
+    <link rel="alternate" hreflang="fr" href="https://metadata.ziyamammadov.me/?lang=fr" />
+    <link rel="alternate" hreflang="de" href="https://metadata.ziyamammadov.me/?lang=de" />
+    <link rel="alternate" hreflang="pt" href="https://metadata.ziyamammadov.me/?lang=pt" />
+    <link rel="alternate" hreflang="it" href="https://metadata.ziyamammadov.me/?lang=it" />
+    <link rel="alternate" hreflang="ru" href="https://metadata.ziyamammadov.me/?lang=ru" />
+    <link rel="alternate" hreflang="uk" href="https://metadata.ziyamammadov.me/?lang=uk" />
+    <link rel="alternate" hreflang="pl" href="https://metadata.ziyamammadov.me/?lang=pl" />
+    <link rel="alternate" hreflang="tr" href="https://metadata.ziyamammadov.me/?lang=tr" />
+    <link rel="alternate" hreflang="az" href="https://metadata.ziyamammadov.me/?lang=az" />
+    <link rel="alternate" hreflang="ar" href="https://metadata.ziyamammadov.me/?lang=ar" />
+    <link rel="alternate" hreflang="fa" href="https://metadata.ziyamammadov.me/?lang=fa" />
+    <link rel="alternate" hreflang="ur" href="https://metadata.ziyamammadov.me/?lang=ur" />
+    <link rel="alternate" hreflang="hi" href="https://metadata.ziyamammadov.me/?lang=hi" />
+    <link rel="alternate" hreflang="bn" href="https://metadata.ziyamammadov.me/?lang=bn" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://metadata.ziyamammadov.me/?lang=zh" />
+    <link rel="alternate" hreflang="ja" href="https://metadata.ziyamammadov.me/?lang=ja" />
+    <link rel="alternate" hreflang="ko" href="https://metadata.ziyamammadov.me/?lang=ko" />
+    <link rel="alternate" hreflang="vi" href="https://metadata.ziyamammadov.me/?lang=vi" />
+    <link rel="alternate" hreflang="id" href="https://metadata.ziyamammadov.me/?lang=id" />
+    <link rel="alternate" hreflang="x-default" href="https://metadata.ziyamammadov.me/" />
+
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
-    <meta property="og:title" content="Metadata Cleaner &amp; AI Image Checker" />
-    <meta property="og:description" content="Remove GPS, author names and other hidden data from photos and documents. Free, open source, and everything runs in your browser." />
-    <meta property="og:type" content="website" />
     <script src="/theme-init.js"></script>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧹</text></svg>" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Metadata Cleaner" />
+    <meta property="og:url" content="https://metadata.ziyamammadov.me/" />
+    <meta property="og:title" content="Metadata Remover &amp; AI Image Checker" />
+    <meta property="og:description" content="Remove GPS, camera, author and other hidden data from photos, PDFs and Office files, and check images for AI markers. Free, private, open source. Nothing is uploaded." />
+    <meta property="og:image" content="https://metadata.ziyamammadov.me/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Metadata Cleaner &amp; AI Checker: remove hidden data from photos, PDFs and Office files in your browser" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Metadata Remover &amp; AI Image Checker" />
+    <meta name="twitter:description" content="Remove GPS, camera, author and other hidden data from photos, PDFs and Office files. Free, private, open source." />
+    <meta name="twitter:image" content="https://metadata.ziyamammadov.me/og-image.png" />
+    <meta name="twitter:image:alt" content="Metadata Cleaner &amp; AI Checker" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://metadata.ziyamammadov.me/#app","name":"Metadata Cleaner & AI Checker","alternateName":["Metadata Remover","EXIF Remover","AI Image Checker"],"url":"https://metadata.ziyamammadov.me/","description":"Remove EXIF, GPS, camera, author and other hidden metadata from photos and documents (JPEG, PNG, WebP, HEIC, PDF, DOCX, XLSX, PPTX, ODT) and check images for AI-generation markers such as C2PA and IPTC digital source type. Everything runs locally in the browser.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Privacy","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and a modern browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://metadata.ziyamammadov.me/og-image.png","screenshot":"https://metadata.ziyamammadov.me/og-image.png","inLanguage":["en","es","fr","de","pt","it","ru","uk","pl","tr","az","ar","fa","ur","hi","bn","zh","ja","ko","vi","id"],"featureList":["Remove EXIF and GPS location from JPEG, PNG, WebP and HEIC photos without quality loss","Remove author, company and revision data from PDF, Word, Excel, PowerPoint and OpenDocument files","Check images for AI-generation markers (C2PA, IPTC, Stable Diffusion parameters)","Edit photo metadata: title, author, copyright, location","Batch download as ZIP","Works offline in the browser; files are never uploaded"],"license":"https://opensource.org/licenses/MIT","author":{"@id":"https://ziyamammadov.me/#person"},"publisher":{"@id":"https://ziyamammadov.me/#person"}},{"@type":"Person","@id":"https://ziyamammadov.me/#person","name":"Ziya Mammadov","url":"https://ziyamammadov.me/"},{"@type":"WebSite","@id":"https://metadata.ziyamammadov.me/#website","url":"https://metadata.ziyamammadov.me/","name":"Metadata Cleaner & AI Checker","inLanguage":"en","publisher":{"@id":"https://ziyamammadov.me/#person"}}]}</script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Crawlable fallback; React replaces it on load. -->
+    <div id="root">
+      <main class="hero">
+        <div class="container">
+          <h1>Metadata Remover &amp; AI Image Checker</h1>
+          <p class="lead">Remove EXIF, GPS location, camera details, author names and other hidden metadata from photos (JPEG, PNG, WebP, HEIC) and documents (PDF, Word, Excel, PowerPoint, OpenDocument), and check images for AI-generation markers such as C2PA Content Credentials. Free, open source, and everything runs in your browser, so your files are never uploaded.</p>
+          <noscript><p class="lead"><strong>This tool needs JavaScript to process files on your device.</strong></p></noscript>
+        </div>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -13,6 +13,11 @@ const TOOLS_URL = 'https://ziyamammadov.me/tools';
 const SITE_NAME = 'Ziya Mammadov';
 // Public repository for the "Open source" links. Leave empty to show the badge without a link.
 const REPO_URL = '';
+// Captured once from index.html so switching back to English restores them.
+const SEO_DEFAULTS = {
+  title: document.title,
+  description: document.querySelector('meta[name="description"]')?.getAttribute('content') || '',
+};
 
 function Icon({ d, size = 20 }) {
   return (
@@ -136,11 +141,19 @@ function LanguagePicker() {
 }
 
 export default function App() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const year = new Date().getFullYear();
   useEffect(() => {
-    document.title = `${t('title')} · ${SITE_NAME}`;
-  }, [t]);
+    // English keeps the keyword-tuned title/description from index.html; other languages get translated ones.
+    const desc = document.querySelector('meta[name="description"]');
+    if (lang === 'en') {
+      document.title = SEO_DEFAULTS.title;
+      desc?.setAttribute('content', SEO_DEFAULTS.description);
+    } else {
+      document.title = `${t('title')} · ${SITE_NAME}`;
+      desc?.setAttribute('content', t('lead'));
+    }
+  }, [t, lang]);
 
   return (
     <div className="site">
