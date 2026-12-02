@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import MetadataCleaner from './MetadataCleaner.jsx';
-import MetadataEditor from './MetadataEditor.jsx';
+
+// The editor is only downloaded the first time its tab is opened.
+const MetadataEditor = lazy(() => import('./MetadataEditor.jsx'));
 import { LANGS, useI18n } from './i18n.jsx';
 import { useTheme } from './theme.js';
 import './App.css';
@@ -60,6 +62,8 @@ const tabFromHash = () => (window.location.hash === '#editor' ? 'editor' : 'clea
 function ToolTabs() {
   const { t } = useI18n();
   const [tab, setTab] = useState(tabFromHash);
+  const [editorOpened, setEditorOpened] = useState(tab === 'editor');
+  useEffect(() => { if (tab === 'editor') setEditorOpened(true); }, [tab]);
 
   useEffect(() => {
     const onHash = () => setTab(tabFromHash());
@@ -104,7 +108,11 @@ function ToolTabs() {
         <MetadataCleaner showHeader={false} active={tab === 'clean'} />
       </div>
       <div id="panel-editor" role="tabpanel" aria-labelledby="tab-editor" hidden={tab !== 'editor'}>
-        <MetadataEditor active={tab === 'editor'} />
+        {editorOpened && (
+          <Suspense fallback={<div className="mc-root"><div className="mc-spinner" role="status" aria-label="Loading" /></div>}>
+            <MetadataEditor active={tab === 'editor'} />
+          </Suspense>
+        )}
       </div>
     </>
   );

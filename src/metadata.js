@@ -7,7 +7,15 @@
  */
 
 import { codedError } from './common.js';
-import { cleanDocument, detectDocument } from './documents.js';
+
+/** PDF (%PDF- near the start) or a ZIP container (DOCX/XLSX/PPTX/ODT…). Cheap check so documents.js loads only when needed. */
+function detectDocument(b) {
+  const head = b.subarray(0, 1024);
+  for (let i = 0; i + 5 <= head.length; i++) {
+    if (head[i] === 0x25 && head[i + 1] === 0x50 && head[i + 2] === 0x44 && head[i + 3] === 0x46 && head[i + 4] === 0x2d) return 'pdf';
+  }
+  return b[0] === 0x50 && b[1] === 0x4b && b[2] === 3 && b[3] === 4 ? 'zip' : null;
+}
 
 /* ----------------------------- small helpers ----------------------------- */
 
@@ -883,7 +891,10 @@ export async function cleanFile(file, opts = {}) {
   if (type === 'gif') throw codedError('gif');
   if (!type) {
     const doc = detectDocument(bytes);
-    if (doc) return cleanDocument(bytes, file, doc);
+    if (doc) {
+      const { cleanDocument } = await import('./documents.js');
+      return cleanDocument(bytes, file, doc);
+    }
     if (!file.type.startsWith('image/') && !/\.(heic|heif|avif|tiff?|bmp)$/i.test(file.name)) throw codedError('unsupported');
     return reencode(file);
   }
